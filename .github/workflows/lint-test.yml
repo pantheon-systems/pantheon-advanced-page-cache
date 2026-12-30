@@ -91,3 +91,22 @@ jobs:
           composer install
       - name: Run PHPUnit
         run: bash ./bin/phpunit-test.sh
+  wp-cli-commands:
+    name: WP-CLI Commands
+    runs-on: ubuntu-latest
+    env:
+      WP_CLI_TEST_DBTYPE: sqlite
+    defaults:
+      run:
+        working-directory: tests/behat
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Setup PHP
+        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: 8.3
+          extensions: pdo_sqlite, zip
+      - name: Install Composer dependencies
+        run: composer install -n --prefer-dist
+      - name: Run Behat
+        run: composer behat
