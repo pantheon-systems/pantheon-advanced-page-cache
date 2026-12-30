@@ -379,6 +379,7 @@ See [CONTRIBUTING.md](https://github.com/pantheon-systems/wp-saml-auth/blob/mast
 
 = 2.1.3-dev =
 * Compatibility: Supports PHP 8.5
+* Fixed the REST API cache not clearing when a setting such as the date format is first changed on WordPress 7.3.
 * Fixed a markup issue that was causing empty nested &lt;code> blocks in the admin interface. [[#378](https://github.com/pantheon-systems/pantheon-advanced-page-cache/pull/378)]
 
 = 2.1.2 (December 16, 2025) =
