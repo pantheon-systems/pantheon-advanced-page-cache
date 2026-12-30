@@ -191,6 +191,8 @@ add_action( 'transition_comment_status', [ 'Pantheon_Advanced_Page_Cache\Purger'
 add_action( 'clean_comment_cache', [ 'Pantheon_Advanced_Page_Cache\Purger', 'action_clean_comment_cache' ] );
 add_action( 'clean_user_cache', [ 'Pantheon_Advanced_Page_Cache\Purger', 'action_clean_user_cache' ] );
 add_action( 'updated_option', [ 'Pantheon_Advanced_Page_Cache\Purger', 'action_updated_option' ] );
+// WordPress 7.3 fires added_option when a setting changes from its registered default.
+add_action( 'added_option', [ 'Pantheon_Advanced_Page_Cache\Purger', 'action_updated_option' ] );
 
 /**
  * Registers the WP-CLI commands.
