@@ -1,0 +1,20 @@
+{
+  "name": "pantheon-systems/pantheon-advanced-page-cache-behat",
+  "description": "WP-CLI command tests. Separate from the root project: wp-cli-tests needs PHPCompatibility 10.",
+  "require-dev": {
+    "wp-cli/wp-cli-tests": "^5.7"
+  },
+  "minimum-stability": "dev",
+  "prefer-stable": true,
+  "scripts": {
+    "behat": "run-behat-tests"
+  },
+  "config": {
+    "allow-plugins": {
+      "dealerdirect/phpcodesniffer-composer-installer": false,
+      "phpstan/extension-installer": false
+    },
+    "lock": false,
+    "process-timeout": 1800
+  }
+}
